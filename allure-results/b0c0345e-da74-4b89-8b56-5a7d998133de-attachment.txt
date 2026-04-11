@@ -1,0 +1,2 @@
+Running Fixture For Login Page
+Running Fixture For course page
