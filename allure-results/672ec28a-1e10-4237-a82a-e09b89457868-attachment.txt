@@ -1,4 +1,0 @@
-Running Fixture For Login Page
-Running Fixture For course page
-new tab title: Learn Automation Courses
-new tab url: https://freelance-learn-automation.vercel.app/category/manage

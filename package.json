@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {  
+  "scripts": {
     "test": "npx playwright test --headed --project=chromium",
-    "test2":"npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js tests/categoryTest.spec.js tests/courseTest.spec.js --headed --project=chromium Copy-Item reports/history allure-results/history  SilentlyContinue allure generate allure-results --clean -o reports; allure open reports",
+    "test2": "npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js tests/categoryTest.spec.js tests/courseTest.spec.js --headed --project=chromium allure generate allure-results reports; allure open reports",
     "smoke": "npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js Copy-Item reports/history allure-results/history  SilentlyContinue allure generate allure-results reports; allure open reports",
     "smoke:headedChrome1": "npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed --project=chromium; Copy-Item -Recurse -Force reports//history allure-results//history -ErrorAction SilentlyContinue; allure generate allure-results --clean -o reports; allure open reports",
     "smoke:headed": "rm -rf allure-results; npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
     "smoke:headedChrome": "rm -rf allure-results; npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed --project=chromium; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
-    "smoke:headedFirefox": "rm -rf allure-results; npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed --project=firefox; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
+    "smoke:headedFirefox": "rm -rf allure-resultsy; npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed --project=firefox; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
     "smoke:headedWebkit": "rm -rf allure-results; npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js --headed --project=webkit; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
     "regression": "rm -rf allure-results; npx playwright test tests/categoryTest.spec.js tests/courseTest.spec.js; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
-    "regression:headed1":"Remove-Item -Recurse -Force allure-results -ErrorAction SilentlyContinue; npx playwright test tests/categoryTest.spec.js tests/courseTest.spec.js --headed; Copy-Item -Recurse -Force reports/history allure-results/history -ErrorAction SilentlyContinue; allure generate allure-results --clean -o reports; allure open reports",
+    "regression:headed1": "Remove-Item -Recurse -Force allure-results -ErrorAction SilentlyContinue; npx playwright test tests/categoryTest.spec.js tests/courseTest.spec.js --headed; Copy-Item -Recurse -Force reports/history allure-results/history -ErrorAction SilentlyContinue; allure generate allure-results --clean -o reports; allure open reports",
     "regression:headed": "rm -rf allure-results; npx playwright test tests/categoryTest.spec.js tests/courseTest.spec.js --headed; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
     "smoke:stag": "ENV=STAG rm -rf allure-results; ENV=STAG npx playwright test tests/loginTest.spec.js tests/registrationTest.spec.js; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports",
     "regression:stag": "ENV=STAG rm -rf allure-results; ENV=STAG npx playwright test tests/categoryTest.spec.js tests/courseTest.spec.js; cp -r reports/history allure-results/history 2>/dev/null; allure generate allure-results --clean -o reports && allure open reports"
@@ -25,5 +25,14 @@
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.5.0",
     "allure-playwright": "^3.6.0"
+  },
+  "dependencies": {
+    "install": "^0.13.0",
+    "npm": "^11.12.1",
+    "npx": "^10.2.2",
+    "playwright": "^1.59.1",
+    "run": "^1.5.0",
+    "test": "^3.3.0",
+    "test2": "^1.0.5"
   }
 }
