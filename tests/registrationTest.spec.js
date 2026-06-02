@@ -12,7 +12,7 @@ test(`Create New User Using POM ${data.name}`,async ({registrationPage})=>{
     await registrationPage.enterName(data.name)
     await registrationPage.enterEmail(`${data.email}_${Date.now()}@email.com`)
     await registrationPage.enterPassword(data.password)
-    await registrationPage.clickOnInterestCheckbox("AWS")
+    await registrationPage.clickOnInterestCheckbox("PHP")
     await registrationPage.clickonGender("Female")
     await registrationPage.selectState(data.state)
     await registrationPage.selectHobbies(data.hobbies)
